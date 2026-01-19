@@ -1,0 +1,29 @@
+############################################
+# LEIA AQUI                                
+############################################
+# Criado por GUILHERME LAZAROTTO           
+# Youtube: www.youtube.com/@guilherme_laz  
+# Curso completo: www.curson8n.com.br      
+############################################
+
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    platform: linux/amd64
+    environment:
+      WHATSAPP_HOOK_URL: https://yourdomain/webhook/webhook
+      WHATSAPP_DEFAULT_ENGINE: GOWS
+      WHATSAPP_HOOK_EVENTS: message
+      WAHA_API_KEY: yourpassword
+      WAHA_DASHBOARD_PASSWORD: yourpassword
+      WHATSAPP_SWAGGER_PASSWORD: yourpassword
+    volumes:
+      - waha_sessions:/app/.sessions
+      - waha_media:/app/.media
+    ports:
+      - "3000:3000"
+
+volumes:
+  waha_sessions:
+  waha_media:
+  
